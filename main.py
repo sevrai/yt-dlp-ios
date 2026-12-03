@@ -43,7 +43,6 @@ def build_options(output_dir, is_youtube):
         'noplaylist': True,
         'quiet': False,
         'extract_flat': 'discard_in_playlist',
-        'final_ext': 'mkv',
         # Lets yt-dlp fetch solver scripts matching its own version when the installed
         # yt-dlp-ejs package has drifted out of step. Works with any runtime; only 'ejs:npm' is
         # Deno/Bun-only.
@@ -53,9 +52,7 @@ def build_options(output_dir, is_youtube):
         'http_chunk_size': 10485760,
         'fragment_retries': 10,
         'ignoreerrors': 'only_download',
-        'merge_output_format': 'mkv',
         'postprocessors': [
-            {'key': 'FFmpegVideoRemuxer', 'preferedformat': 'mkv'},
             {'key': 'FFmpegConcat', 'only_multi_video': True, 'when': 'playlist'},
         ],
         'retries': 10,
@@ -63,7 +60,7 @@ def build_options(output_dir, is_youtube):
     if is_youtube:
         options.update(
             {
-                'format': 'bestvideo[height<=?1080][fps<=?60][vcodec!*=av0]+bestaudio/best',
+                'format': 'bestaudio[ext=m4a]',
                 'noplaylist': False,
                 'extractor_args': {'youtube': {'player_client': PLAYER_CLIENTS}},
             }

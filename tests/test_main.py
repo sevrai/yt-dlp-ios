@@ -49,9 +49,9 @@ class TestBuildOptions:
         assert clients[0] == 'web_safari'
         assert clients[-1] == 'visionos'
 
-    def test_youtube_caps_the_format_and_allows_playlists(self):
+    def test_youtube_takes_audio_only_and_allows_playlists(self):
         options = main.build_options('/out', is_youtube=True)
-        assert 'height<=?1080' in options['format']
+        assert options['format'] == 'bestaudio[ext=m4a]'
         assert options['noplaylist'] is False
 
     def test_other_sites_keep_the_default_format_and_one_video(self):
@@ -110,7 +110,7 @@ def test_download_reports_the_file_it_wrote(served_video, tmp_path):
     paths = main.download_video_with_library(served_video, str(output), is_youtube=False)
 
     assert len(paths) == 1
-    assert paths[0].endswith('.mkv')
+    assert paths[0].endswith('.mp4')
     assert 'older' not in paths[0]
     assert (output / paths[0]).stat().st_size > 0
 
